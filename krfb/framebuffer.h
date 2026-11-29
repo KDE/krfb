@@ -13,11 +13,13 @@
 
 #include <QList>
 #include <QObject>
+#include <QPoint>
 #include <QRect>
 #include <QVariant>
 #include <QWidget>
 
 class FrameBuffer;
+class QImage;
 /**
     @author Alessandro Praduroux <pradu@pradu.it>
 */
@@ -40,6 +42,8 @@ public:
     virtual void startMonitor();
     virtual void stopMonitor();
     virtual QPoint cursorPosition();
+    virtual QImage cursorImage() const;
+    virtual QPoint cursorHotspot() const;
 
     virtual void getServerFormat(rfbPixelFormat &format);
 

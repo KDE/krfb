@@ -13,6 +13,8 @@
 #include "rfbclient.h"
 #include <QRect>
 
+class QImage;
+
 class RfbServer : public QObject
 {
     Q_OBJECT
@@ -40,6 +42,7 @@ public Q_SLOTS:
     void updateFrameBuffer(char *fb, int width, int height, int depth);
     void updateScreen(const QList<QRect> &modifiedTiles);
     void updateCursorPosition(const QPoint &position);
+    void updateCursorShape(const QImage &image, const QPoint &hotspot);
 
 private Q_SLOTS:
     void krfbSendServerCutText();

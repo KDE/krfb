@@ -234,6 +234,7 @@ void PWFrameBuffer::Private::handleDevicesSelected(quint32 code, const QVariantM
     auto selectionOptions = QVariantMap{
         {QStringLiteral("types"), QVariant::fromValue<uint>(1)}, // only MONITOR is supported
         {QStringLiteral("multiple"), false},
+        {QStringLiteral("cursor_mode"), QVariant::fromValue<uint>(4)}, // Metadata
         {QStringLiteral("handle_token"), QStringLiteral("krfb%1").arg(QRandomGenerator::global()->generate())}};
     auto selectorReply = dbusXdpScreenCastService->SelectSources(sessionPath, selectionOptions);
     selectorReply.waitForFinished();
@@ -347,7 +348,20 @@ void PWFrameBuffer::Private::handleRemoteDesktopStarted(quint32 code, const QVar
 
 void PWFrameBuffer::Private::handleFrame(const PipeWireFrame &frame)
 {
-    cursor = frame.cursor;
+    if (frame.cursor) {
+        // Cursor metadata is sent with every frame, but the bitmap is only
+        // included when the cursor image changes. Keep the last known texture
+        // and update only the position/hotspot from bitmap-less cursor frames.
+        if (!cursor) {
+            cursor = frame.cursor;
+        } else {
+            cursor->position = frame.cursor->position;
+            cursor->hotspot = frame.cursor->hotspot;
+            if (!frame.cursor->texture.isNull()) {
+                cursor->texture = frame.cursor->texture;
+            }
+        }
+    }
 
 #if KPIPEWIRE60
     if (!frame.dmabuf && !frame.image) {
@@ -366,9 +380,16 @@ void PWFrameBuffer::Private::handleFrame(const PipeWireFrame &frame)
     }
 #else
     if (frame.dataFrame) {
-        // FIXME: Assuming stride == width * 4, not sure to which extent this holds
-        setVideoSize(frame.dataFrame->size);
-        memcpy(q->fb, frame.dataFrame->data, frame.dataFrame->size.height() * frame.dataFrame->stride);
+        // PipeWireFrameData::toImage() applies the format-specific channel
+        // conversion (including BGR<->RGB for BGRA streams). Copying the raw
+        // bytes here would send BGRA pixels to clients that expect RGBA.
+        const QImage image = frame.dataFrame->toImage();
+        setVideoSize(image.size());
+        const int sourceBytesPerLine = image.bytesPerLine();
+        const int targetBytesPerLine = image.width() * BYTES_PER_PIXEL;
+        for (int y = 0; y < image.height(); ++y) {
+            memcpy(q->fb + y * targetBytesPerLine, image.constScanLine(y), qMin(sourceBytesPerLine, targetBytesPerLine));
+        }
     }
 #endif
     else if (frame.dmabuf) {
@@ -524,7 +545,20 @@ QPoint PWFrameBuffer::cursorPosition()
     const auto cursor = d->cursor;
     if (cursor) {
         return cursor->position;
-    } else {
-        return {};
     }
+
+    // Cursor metadata may be missing (for example when the producer has no
+    // themed cursor image). Still report the real pointer position so VNC
+    // clients do not pin the cursor to (0,0).
+    return FrameBuffer::cursorPosition();
+}
+
+QImage PWFrameBuffer::cursorImage() const
+{
+    return d->cursor ? d->cursor->texture : QImage();
+}
+
+QPoint PWFrameBuffer::cursorHotspot() const
+{
+    return d->cursor ? d->cursor->hotspot : QPoint();
 }

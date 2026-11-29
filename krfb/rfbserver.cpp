@@ -11,9 +11,13 @@
 #include "rfbservermanager.h"
 #include <QApplication>
 #include <QClipboard>
+#include <QImage>
 #include <QPointer>
 #include <QSocketNotifier>
 #include <QtGui/private/qtx11extras_p.h>
+
+#include <cstdlib>
+#include <cstring>
 
 struct RfbServer::Private
 {
@@ -231,7 +235,7 @@ void krfb_rfbSetCursorPosition(rfbScreenInfoPtr screen, rfbClientPtr client, int
     rfbClientIteratorPtr iterator;
     rfbClientPtr cl;
 
-    if (x == screen->cursorX || y == screen->cursorY) {
+    if (x == screen->cursorX && y == screen->cursorY) {
         return;
     }
 
@@ -258,6 +262,63 @@ void RfbServer::updateCursorPosition(const QPoint &position)
     if (d->screen) {
         krfb_rfbSetCursorPosition(d->screen, nullptr, position.x(), position.y());
     }
+}
+
+void RfbServer::updateCursorShape(const QImage &image, const QPoint &hotspot)
+{
+    if (!d->screen || image.isNull()) {
+        return;
+    }
+
+    // The VNC framebuffer uses 32-bit RGBA after PipeWire frame conversion,
+    // so libvncserver's rich cursor source must use the same pixel layout.
+    const QImage rgba = image.convertToFormat(QImage::Format_RGBA8888);
+    if (rgba.isNull()) {
+        return;
+    }
+
+    auto *cursor = static_cast<rfbCursorPtr>(calloc(1, sizeof(rfbCursor)));
+    if (!cursor) {
+        return;
+    }
+
+    cursor->cleanup = true;
+    cursor->width = rgba.width();
+    cursor->height = rgba.height();
+    cursor->xhot = hotspot.x();
+    cursor->yhot = hotspot.y();
+
+    cursor->richSource = static_cast<unsigned char *>(malloc(rgba.sizeInBytes()));
+    if (!cursor->richSource) {
+        free(cursor);
+        return;
+    }
+    memcpy(cursor->richSource, rgba.constBits(), rgba.sizeInBytes());
+    cursor->cleanupRichSource = true;
+
+    const int pixelCount = rgba.width() * rgba.height();
+    cursor->alphaSource = static_cast<unsigned char *>(malloc(pixelCount));
+    if (!cursor->alphaSource) {
+        rfbFreeCursor(cursor);
+        return;
+    }
+    const uchar *bits = rgba.constBits();
+    for (int i = 0; i < pixelCount; ++i) {
+        cursor->alphaSource[i] = bits[i * 4 + 3];
+    }
+    cursor->alphaPreMultiplied = false;
+
+    cursor->mask = reinterpret_cast<unsigned char *>(rfbMakeMaskFromAlphaSource(rgba.width(), rgba.height(), cursor->alphaSource));
+    if (!cursor->mask) {
+        rfbFreeCursor(cursor);
+        return;
+    }
+    cursor->cleanupMask = true;
+
+    // Populate the legacy monochrome source too, for clients that do not
+    // request the rich cursor pseudo-encoding.
+    rfbMakeXCursorFromRichCursor(d->screen, cursor);
+    rfbSetCursor(d->screen, cursor);
 }
 
 void RfbServer::krfbSendServerCutText()

@@ -43,6 +43,8 @@ public:
     void startMonitor() override;
     void stopMonitor() override;
     QPoint cursorPosition() override;
+    QImage cursorImage() const override;
+    QPoint cursorHotspot() const override;
 
     QVariant customProperty(const QString &property) const override;
 

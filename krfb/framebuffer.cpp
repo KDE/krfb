@@ -8,6 +8,7 @@
 
 #include <QCursor>
 #include <QGuiApplication>
+#include <QImage>
 #include <QScreen>
 #include <config-krfb.h>
 
@@ -83,4 +84,14 @@ QPoint FrameBuffer::cursorPosition()
         qWarning() << "cursorPosition: ERROR: Failed to get application's primary screen info!";
     }
     return cursorPos;
+}
+
+QImage FrameBuffer::cursorImage() const
+{
+    return {};
+}
+
+QPoint FrameBuffer::cursorHotspot() const
+{
+    return {};
 }

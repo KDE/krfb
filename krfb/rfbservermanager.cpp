@@ -14,8 +14,10 @@
 #include "rfbserver.h"
 #include "sockethelpers.h"
 #include <QApplication>
+#include <QByteArray>
 #include <QGlobalStatic>
 #include <QHostInfo>
+#include <QImage>
 #include <QTimer>
 #include <qpa/qplatformnativeinterface.h>
 
@@ -86,6 +88,9 @@ struct RfbServerManager::Private
     QSharedPointer<FrameBuffer> fb;
     rfbCursorPtr myCursor;
     QByteArray desktopName;
+    QByteArray cursorShapeCache;
+    QImage cursorImageCache;
+    QPoint cursorHotspotCache;
     QTimer rfbUpdateTimer;
     QSet<RfbServer *> servers;
     QSet<RfbClient *> clients;
@@ -144,6 +149,20 @@ void RfbServerManager::updateScreens()
     QList<QRect> rects = d->fb->modifiedTiles();
     const QPoint currentCursorPos = d->fb->cursorPosition();
 
+    const QImage cursorImage = d->fb->cursorImage().convertToFormat(QImage::Format_RGBA8888);
+    const QPoint cursorHotspot = d->fb->cursorHotspot();
+    if (!cursorImage.isNull()) {
+        const QByteArray cursorShape(reinterpret_cast<const char *>(cursorImage.constBits()), cursorImage.sizeInBytes());
+        if (cursorShape != d->cursorShapeCache || cursorHotspot != d->cursorHotspotCache) {
+            d->cursorShapeCache = cursorShape;
+            d->cursorImageCache = cursorImage;
+            d->cursorHotspotCache = cursorHotspot;
+            for (RfbServer *server : std::as_const(d->servers)) {
+                server->updateCursorShape(cursorImage, cursorHotspot);
+            }
+        }
+    }
+
     for (RfbServer *server : std::as_const(d->servers)) {
         server->updateScreen(rects);
         server->updateCursorPosition(currentCursorPos);
@@ -177,6 +196,9 @@ void RfbServerManager::cleanup()
 void RfbServerManager::registerServer(RfbServer *server)
 {
     d->servers.insert(server);
+    if (!d->cursorImageCache.isNull()) {
+        server->updateCursorShape(d->cursorImageCache, d->cursorHotspotCache);
+    }
 }
 
 void RfbServerManager::unregisterServer(RfbServer *server)
