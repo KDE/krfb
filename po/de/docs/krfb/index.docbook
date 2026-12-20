@@ -302,6 +302,11 @@
 >-Protokoll aktiviert ist, identifiziert es den richtigen Port automatisch. </para>
 
 <para
+>Standardmäßig akzeptiert &krfb; sowohl IPv4- als auch IPv6-Verbindungen. Das bedeutet, dass es auf allen Schnittstellen beider Adressfamilien auf Anfragen wartet. Wenn Sie <guilabel
+>Auch auf Verbindungsanfragen über IPv6 warten</guilabel
+> deaktivieren, wartet &krfb; nur auf IPv4-Anfragen. Dies ist nützlich, wenn in Ihrem Netzwerk IPv6 nicht verwendet wird und Sie nicht möchten, dass der Server für die Arbeitsflächenfreigabe darüber erreichbar ist. </para>
+
+<para
 >Auf der Seite <guilabel
 >Sicherheit</guilabel
 > können Sie einstellen, ob die Person, die sich mit dem &krfb;-Server verbindet, die Arbeitsfläche steuern oder nur ansehen kann. </para>
