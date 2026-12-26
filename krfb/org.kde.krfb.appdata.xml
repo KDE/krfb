@@ -125,7 +125,7 @@
     <p xml:lang="ka">Krfb სამუშაო მაგიდის გაზიარება აპლიკაციის სერვერია, რომელიც თქვენი მიმდინარე სესიის სხვა მომხმარებლისთვის, რომელსაც VNC კლიენტი აქვს, გაზიარების და კონტროლის გადაცემის საშუალებას გაძლევთ.</p>
     <p xml:lang="ko">Krfb 데스크톱 공유는 현재 세션을 다른 머신의 사용자와 VNC를 통해서 공유하거나 원격 제어를 요청할 수 있는 서버 앱입니다.</p>
     <p xml:lang="lt">Krfb darbalaukio bendrinimas yra serverio programa, leidžianti jums bendrinti esamą seansą su kitu naudotoju kitame kompiuteryje, kuris gali naudoti VNC kliento programą, kad matytų ar net valdytų darbalaukį.</p>
-    <p xml:lang="lv">„Krfb“ darbvirsmas koplietošana ir servera tipa programma, kas ļauj koplietot pašreizējo sesiju ar citas ierīces lietotāju, lai, izmantojot VNC klienta programmu, varētu redzēt vai pat kontrolēt darbvirsmu.</p>
+    <p xml:lang="lv">„Krfb“ darbvirsmas koplietošana ir servera tipa lietotne, kas ļauj koplietot pašreizējo sesiju ar citas ierīces lietotāju, lai, izmantojot VNC klienta lietotni, varētu redzēt vai pat kontrolēt darbvirsmu.</p>
     <p xml:lang="nl">Bureaublad delen is een server-applicatie die u in staat stelt uw huidige sessie te delen met een gebruiker op een andere machine, die een VNC-client kan gebruiken om uw bureaublad te bekijken of zelfs te besturen.</p>
     <p xml:lang="nn">Krfb skrivebordsdeling er eit tenar­program som lèt deg dela skrivebords­økta di med ein brukar på ei anna maskin. Vedkommande kan så bruka ein VNC-klient for å sjå og eventuelt òg styra økta.</p>
     <p xml:lang="pl">Współdzielenie pulpitu Krfb jest aplikacją serwerową, która umożliwia współdzielenie twojej bieżącej sesji z użytkownikiem na innym komputerze, który może użyć klienta VNC do oglądania,a a nawet sterowania twoim pulpitem.</p>
