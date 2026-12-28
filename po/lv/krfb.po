@@ -5,21 +5,22 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2008, 2010.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # SPDX-FileCopyrightText: 2024 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: krfb\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-02 00:54+0000\n"
-"PO-Revision-Date: 2024-10-28 17:05+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.08.2\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -77,20 +78,20 @@ msgstr "Lietot noklusējuma VNC portu (5900)"
 #: krfb.kcfg:19
 #, kde-format
 msgid "This is the port on which krfb will listen."
-msgstr "Šis ir ports, kuru „krfb“ klausīsies."
+msgstr "Šis ir ports, kurā „krfb“ klausīsies."
 
 #. i18n: ectx: label, entry (listenIPv6), group (TCP)
 #: krfb.kcfg:23
 #, kde-format
 msgid "Accept connections over IPv6 as well as IPv4"
-msgstr ""
+msgstr "Pieņemt savienojumus gan pa IPv6, gan pa IPv4"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_publishService)
 #. i18n: ectx: label, entry (publishService), group (TCP)
 #: krfb.kcfg:27 ui/configtcp.ui:16
 #, kde-format
 msgid "Announce the service on the local network"
-msgstr "Paziņot par šo servisu lokālajā tīklā"
+msgstr "Paziņot par šo pakalpojumu lokālajā tīklā"
 
 #. i18n: ectx: label, entry (noWallet), group (Security)
 #: krfb.kcfg:33
@@ -149,11 +150,11 @@ msgid ""
 "(c) 2000, Tridia Corporation\n"
 "(c) 1999, AT&T Laboratories Boston\n"
 msgstr ""
-"(c) 2009—2010, Collabora Ltd.\n"
+"(c) 2009–2010, Collabora Ltd.\n"
 "(c) 2007, Alessandro Praduroux\n"
-"(c) 2001—2003, Tim Jansen\n"
+"(c) 2001–2003, Tim Jansen\n"
 "(c) 2001, Johannes E. Schindelin\n"
-"(c) 2000—2001, Const Kaplinsky\n"
+"(c) 2000–2001, Const Kaplinsky\n"
 "(c) 2000, Tridia Corporation\n"
 "(c) 1999, AT&T Laboratories Boston\n"
 
@@ -230,7 +231,7 @@ msgstr "sākotnējie VNC kodētāji un protokola izstrāde"
 #: main-virtualmonitor.cpp:118
 #, kde-format
 msgid "Logical resolution of the new monitor"
-msgstr "Loģiskā jaunā monitora izšķirtspēja"
+msgstr "Jaunā monitora loģiskā izšķirtspēja"
 
 #: main-virtualmonitor.cpp:119
 #, kde-format
@@ -250,7 +251,7 @@ msgstr "nosaukums"
 #: main-virtualmonitor.cpp:132
 #, kde-format
 msgid "Password for the client to connect to it"
-msgstr "Parole, lai pieslēgtos klients"
+msgstr "Parole, ar kuru klients var tam pieslēgties"
 
 #: main-virtualmonitor.cpp:133
 #, kde-format
@@ -270,7 +271,7 @@ msgstr "dpr"
 #: main-virtualmonitor.cpp:145
 #, kde-format
 msgid "The port we will be listening to"
-msgstr "Ports, kuru klausīties"
+msgstr "Ports, kurā klausīties"
 
 #: main-virtualmonitor.cpp:146
 #, kde-format
@@ -322,8 +323,8 @@ msgid ""
 "Desktop Sharing is not running under an X11 Server or Wayland.\n"
 "Other display servers are currently not supported."
 msgstr ""
-"X11 serverī vai „Wayland“ šobrīd nav ieslēgta darbvirsmas koplietošana.\n"
-"Citus attēlošanas serverus programma šobrīd neatbalsta."
+"Darbvirsmas koplietošana nedarbojas ne X11 serverī, ne „Wayland“ vidē.\n"
+"Citi attēlošanas serveri pašlaik netiek atbalstīti."
 
 #: mainwindow.cpp:53
 #, kde-format
@@ -333,7 +334,7 @@ msgstr "Paroļu saglabāšana konfigurācijas datnē nav droša!"
 #: mainwindow.cpp:192
 #, kde-format
 msgid "Enter a new password for Unattended Access"
-msgstr "Ierakstiet paroli nepieskatītai piekļuvei"
+msgstr "Ievadiet jaunu paroli nepieskatītajai piekļuvei"
 
 #: mainwindow.cpp:203
 #, kde-format
@@ -415,7 +416,7 @@ msgstr "Ekrāna ierakstīšana"
 #, kde-format
 msgid "To apply framebuffer plugin setting, you need to restart the program."
 msgstr ""
-"Lai pielietotu katru bufera spraudņa iestatījumus, programma ir jāpārstartē."
+"Lai lietotu kadru bufera spraudņa iestatījumu, lietotne ir jāpārstartē."
 
 #: rfbservermanager.cpp:226
 #, kde-format
@@ -467,7 +468,7 @@ msgid ""
 "style=\" font-weight:600;\">qt</span> plugin is a safe fallback, if for some "
 "reason others don't work. But also it is very slow.</p></body></html>"
 msgstr ""
-"<html><head/><body><p>Izmantojot X11, vēlams izvēlēties<span style=\" font-"
+"<html><head/><body><p>Izmantojot X11, vēlams izvēlēties <span style=\" font-"
 "weight:600;\">xcb</span> spraudni, jo tam ir labāka veiktspēja.<br/><span "
 "style=\" font-weight:600;\">qt</span> spraudnis ir droša rezerves izvēle, ja "
 "kādu iemeslu dēļ citi nedarbojas, tomēr tas ir arī ļoti lēns.</p></body></"
@@ -502,12 +503,13 @@ msgstr "Klausīšanās ports:"
 #, kde-format
 msgid "If this is unchecked, krfb only accepts connections over IPv4."
 msgstr ""
+"Ja šī izvēles rūtiņa nav atzīmēta, „krfb“ pieņem savienojumus tikai pa IPv4."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_listenIPv6)
 #: ui/configtcp.ui:75
 #, kde-format
 msgid "Also listen for connections over IPv6"
-msgstr ""
+msgstr "Klausīties savienojumus arī pa IPv6"
 
 #. i18n: ectx: property (text), widget (QLabel, TextLabel5)
 #: ui/connectionwidget.ui:47
@@ -756,9 +758,6 @@ msgstr "&Mainīt nepieskatītās piekļuves paroli"
 #~ msgstr "&Pārvaldīt ielūgumus (%1)..."
 
 #, fuzzy
-#~| msgid ""
-#~| "Somebody is requesting a connection to your computer. Granting this will "
-#~| "allow the remote user to watch your desktop. "
 #~ msgid ""
 #~ "You have requested to share your desktop with %1. If you proceed, you "
 #~ "will allow the remote user to watch your desktop."
@@ -767,7 +766,6 @@ msgstr "&Mainīt nepieskatītās piekļuves paroli"
 #~ "attālinātajam lietotājam redzēt jūsu darbvirsmu. "
 
 #, fuzzy
-#~| msgid "Invitation"
 #~ msgid "Confirmation"
 #~ msgstr "Ielūgums"
 
