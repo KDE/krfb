@@ -17,7 +17,7 @@ msgstr ""
 "Project-Id-Version: kdenetwork-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-02 00:54+0000\n"
-"PO-Revision-Date: 2026-11-04 22:22+0300\n"
+"PO-Revision-Date: 2026-12-29 23:27+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -25,7 +25,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -346,7 +346,7 @@ msgid ""
 "Failed to start the krfb server. Desktop sharing will not work. Try setting "
 "another port in the settings and restart krfb."
 msgstr ""
-"krfb sunucusu başlatılamadı. Masaüstü paylaşım çalışmayacak. Ayarlardan "
+"krfb sunucusu başlatılamadı. Masaüstü paylaşımı çalışmayacak. Ayarlardan "
 "başka bir kapı seçip krfb’yi yeniden başlatmayı deneyin."
 
 #. i18n: ectx: property (whatsThis), widget (QLabel, titleLabel)
@@ -356,7 +356,7 @@ msgstr ""
 #: ui/mainwidget.ui:86 ui/mainwidget.ui:114
 #, kde-format
 msgid "KDE Desktop Sharing"
-msgstr "KDE Masüstü Paylaşımı"
+msgstr "KDE Masaüstü Paylaşımı"
 
 #: mainwindow.cpp:227
 #, kde-format
@@ -398,7 +398,7 @@ msgstr ""
 "Normal masaüstü paylaşım parolasına sahip herhangi bir uzak kullanıcı için "
 "kimlik doğrulaması yapılmalıdır.\n"
 "\n"
-"Sahipsiz erişim açıksa ve uzak kullanıcı sahipsiz kipte parola sağlıyorsa, "
+"Katılımsız erişim açıksa ve uzak kullanıcı sahipsiz kipte parola sağlıyorsa "
 "açık bir onay almadan masaüstü paylaşım erişimi sağlanacaktır."
 
 #: mainwindow.cpp:252
